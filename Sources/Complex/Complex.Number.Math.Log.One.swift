@@ -1,4 +1,4 @@
-extension Complex.Log {
+extension Complex.Number.Math.Log {
 
     /// `log(1 + z)`, accurate near zero: `z.math.log.one.plus()`.
     public struct One: Sendable {
@@ -12,7 +12,7 @@ extension Complex.Log {
     }
 }
 
-extension Complex.Log {
+extension Complex.Number.Math.Log {
 
     @inlinable
     public var one: One {
@@ -20,7 +20,7 @@ extension Complex.Log {
     }
 }
 
-extension Complex.Log.One
+extension Complex.Number.Math.Log.One
 where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protocol` {
 
     @inlinable

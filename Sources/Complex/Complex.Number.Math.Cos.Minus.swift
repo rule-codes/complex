@@ -1,4 +1,4 @@
-extension Complex.Cos {
+extension Complex.Number.Math.Cos {
 
     /// `cos(z) - 1`, accurate near zero: `z.math.cos.minus.one()`.
     public struct Minus: Sendable {
@@ -12,7 +12,7 @@ extension Complex.Cos {
     }
 }
 
-extension Complex.Cos {
+extension Complex.Number.Math.Cos {
 
     @inlinable
     public var minus: Minus {
@@ -20,7 +20,7 @@ extension Complex.Cos {
     }
 }
 
-extension Complex.Cos.Minus
+extension Complex.Number.Math.Cos.Minus
 where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Protocol` {
 
     @inlinable

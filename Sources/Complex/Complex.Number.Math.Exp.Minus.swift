@@ -1,4 +1,4 @@
-extension Complex.Exp {
+extension Complex.Number.Math.Exp {
 
     /// `exp(z) - 1`, accurate near zero: `z.math.exp.minus.one()`.
     public struct Minus: Sendable {
@@ -12,7 +12,7 @@ extension Complex.Exp {
     }
 }
 
-extension Complex.Exp {
+extension Complex.Number.Math.Exp {
 
     @inlinable
     public var minus: Minus {
@@ -20,7 +20,7 @@ extension Complex.Exp {
     }
 }
 
-extension Complex.Exp.Minus
+extension Complex.Number.Math.Exp.Minus
 where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protocol` {
     @inlinable
     public func one() -> Complex.Number<Scalar> {

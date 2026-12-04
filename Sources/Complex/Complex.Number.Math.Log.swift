@@ -1,7 +1,7 @@
-extension Complex {
+extension Complex.Number.Math {
 
     /// The natural logarithm of a complex number: `z.math.log()`.
-    public struct Log<Scalar>: Sendable where Scalar: Sendable {
+    public struct Log: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>
 
@@ -15,12 +15,12 @@ extension Complex {
 extension Complex.Number.Math {
 
     @inlinable
-    public var log: Complex.Log<Scalar> {
-        Complex.Log(complex)
+    public var log: Log {
+        Log(complex)
     }
 }
 
-extension Complex.Log
+extension Complex.Number.Math.Log
 where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protocol` {
 
     @inlinable

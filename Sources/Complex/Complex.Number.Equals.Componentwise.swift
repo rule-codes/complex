@@ -1,4 +1,4 @@
-extension Complex.Equals {
+extension Complex.Number.Equals {
 
     /// Approximate equality that checks each component on its own.
     public struct Componentwise: Sendable {
@@ -12,7 +12,7 @@ extension Complex.Equals {
     }
 }
 
-extension Complex.Equals {
+extension Complex.Number.Equals {
 
     @inlinable
     public var componentwise: Componentwise {
@@ -20,7 +20,7 @@ extension Complex.Equals {
     }
 }
 
-extension Complex.Equals.Componentwise where Scalar: BinaryFloatingPoint {
+extension Complex.Number.Equals.Componentwise where Scalar: BinaryFloatingPoint {
 
     @inlinable
     public func approximate(

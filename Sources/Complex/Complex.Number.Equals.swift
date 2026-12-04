@@ -1,9 +1,9 @@
 public import Tolerance
 
-extension Complex {
+extension Complex.Number {
 
     /// Approximate equality of complex numbers: `z.equals.approximate(w, tolerance: t)`.
-    public struct Equals<Scalar>: Sendable where Scalar: Sendable {
+    public struct Equals: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>
 
@@ -17,12 +17,12 @@ extension Complex {
 extension Complex.Number {
 
     @inlinable
-    public var equals: Complex.Equals<Scalar> {
-        Complex.Equals(self)
+    public var equals: Equals {
+        Equals(self)
     }
 }
 
-extension Complex.Equals where Scalar: BinaryFloatingPoint {
+extension Complex.Number.Equals where Scalar: BinaryFloatingPoint {
     @inlinable
     public func approximate(
         _ other: Complex.Number<Scalar>,

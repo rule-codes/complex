@@ -1,7 +1,7 @@
-extension Complex {
+extension Complex.Number.Math {
 
     /// A complex number to a power: `z.math.pow(w)`, `z.math.pow(n)`.
-    public struct Pow<Scalar>: Sendable where Scalar: Sendable {
+    public struct Pow: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>
 
@@ -15,12 +15,12 @@ extension Complex {
 extension Complex.Number.Math {
 
     @inlinable
-    public var pow: Complex.Pow<Scalar> {
-        Complex.Pow(complex)
+    public var pow: Pow {
+        Pow(complex)
     }
 }
 
-extension Complex.Pow
+extension Complex.Number.Math.Pow
 where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protocol` {
     @inlinable
     public func callAsFunction(_ w: Complex.Number<Scalar>) -> Complex.Number<Scalar> {
@@ -31,7 +31,7 @@ where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protoco
     }
 }
 
-extension Complex.Pow where Scalar: BinaryFloatingPoint {
+extension Complex.Number.Math.Pow where Scalar: BinaryFloatingPoint {
 
     @inlinable
     public func callAsFunction<Exponent: BinaryInteger>(_ n: Exponent) -> Complex.Number<Scalar> {

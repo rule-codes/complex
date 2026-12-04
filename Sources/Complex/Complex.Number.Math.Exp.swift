@@ -1,7 +1,7 @@
-extension Complex {
+extension Complex.Number.Math {
 
     /// The exponential of a complex number: `z.math.exp()`.
-    public struct Exp<Scalar>: Sendable where Scalar: Sendable {
+    public struct Exp: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>
 
@@ -15,12 +15,12 @@ extension Complex {
 extension Complex.Number.Math {
 
     @inlinable
-    public var exp: Complex.Exp<Scalar> {
-        Complex.Exp(complex)
+    public var exp: Exp {
+        Exp(complex)
     }
 }
 
-extension Complex.Exp
+extension Complex.Number.Math.Exp
 where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protocol` {
     @inlinable
     public func callAsFunction() -> Complex.Number<Scalar> {

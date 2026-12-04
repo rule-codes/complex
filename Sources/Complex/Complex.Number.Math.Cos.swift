@@ -1,7 +1,7 @@
-extension Complex {
+extension Complex.Number.Math {
 
     /// The cosine of a complex number: `z.math.cos()`.
-    public struct Cos<Scalar>: Sendable where Scalar: Sendable {
+    public struct Cos: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>
 
@@ -15,12 +15,12 @@ extension Complex {
 extension Complex.Number.Math {
 
     @inlinable
-    public var cos: Complex.Cos<Scalar> {
-        Complex.Cos(complex)
+    public var cos: Cos {
+        Cos(complex)
     }
 }
 
-extension Complex.Cos
+extension Complex.Number.Math.Cos
 where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Protocol` {
 
     @inlinable
