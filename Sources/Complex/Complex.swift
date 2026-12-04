@@ -6,15 +6,7 @@ extension Complex {
 
         public var real: Real<Scalar>
 
-        @available(*, deprecated, renamed: "real.value")
-        @inlinable
-        public var realValue: Scalar { real.value }
-
         public var imaginary: Imaginary<Scalar>
-
-        @available(*, deprecated, renamed: "imaginary.value")
-        @inlinable
-        public var imaginaryValue: Scalar { imaginary.value }
 
         @inlinable
         public init(real: Real<Scalar>, imaginary: Imaginary<Scalar>) {
@@ -22,6 +14,17 @@ extension Complex {
             self.imaginary = imaginary
         }
     }
+}
+
+extension Complex.Number {
+
+    @available(*, deprecated, renamed: "real.value")
+    @inlinable
+    public var realValue: Scalar { real.value }
+
+    @available(*, deprecated, renamed: "imaginary.value")
+    @inlinable
+    public var imaginaryValue: Scalar { imaginary.value }
 }
 
 extension Complex.Number where Scalar: BinaryFloatingPoint {
