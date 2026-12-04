@@ -1,0 +1,32 @@
+extension Complex.Cos {
+
+    /// `cos(z) - 1`, accurate near zero: `z.math.cos.minus.one()`.
+    public struct Minus: Sendable {
+        @usableFromInline
+        let complex: Complex.Number<Scalar>
+
+        @usableFromInline
+        internal init(_ complex: Complex.Number<Scalar>) {
+            self.complex = complex
+        }
+    }
+}
+
+extension Complex.Cos {
+
+    @inlinable
+    public var minus: Minus {
+        Minus(complex)
+    }
+}
+
+extension Complex.Cos.Minus
+where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Protocol` {
+
+    @inlinable
+    public func one() -> Complex.Number<Scalar> {
+        let halfZ = complex.scalar.divide(by: Complex.Real(Scalar(2)))
+        let sinHalf = halfZ.math.sin()
+        return (sinHalf * sinHalf).scalar.multiply(by: Complex.Real(Scalar(-2)))
+    }
+}

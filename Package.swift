@@ -12,13 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Complex", targets: ["Complex"]),
-
-        .library(
-            name: "Complex Foundation Integration",
-            targets: ["Complex Foundation Integration"]
-        ),
-        .library(name: "Complex Test Support", targets: ["Complex Test Support"]),
+        .library(name: "Complex", targets: ["Complex"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/multiplication", branch: "main"),
@@ -49,28 +43,11 @@ let package = Package(
             ],
             path: "Sources/Complex"
         ),
-
-        .target(
-            name: "Complex Foundation Integration",
-            dependencies: [
-                .target(name: "Complex")
-            ],
-            path: "Sources/Complex Foundation Integration"
-        ),
-        .target(
-            name: "Complex Test Support",
-            dependencies: [
-                .target(name: "Complex"),
-                .product(name: "Tagged Test Support", package: "tagged"),
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Complex Tests",
             dependencies: [
                 .target(name: "Complex"),
                 .product(name: "Tagged", package: "tagged"),
-                .target(name: "Complex Test Support"),
             ],
             path: "Tests/Complex Tests"
         ),

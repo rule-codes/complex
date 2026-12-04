@@ -309,6 +309,20 @@ extension `Complex.Math Tests` {
         }
 
         @Test
+        func `Integer exponents of any integer type multiply exactly`() {
+
+            let z = Complex.Number(2.0, 3.0)
+            let cube = z * z * z
+            #expect(z.math.pow(3) == cube)
+            #expect(z.math.pow(Int8(3)) == cube)
+            #expect(z.math.pow(UInt(3)) == cube)
+            #expect(z.math.pow(Int64(-1)) == Complex.Number<Double>.one / z)
+
+            let z8 = Complex.Number(8.0, 0.0)
+            #expect(z8.math.root(UInt8(3)).equals.approximate(z8.math.root(3), tolerance: tolerance))
+        }
+
+        @Test
         func `Complex and integer zero exponents agree at a zero base`() {
             let zero = Complex.Number<Double>.zero
 

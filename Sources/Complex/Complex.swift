@@ -16,15 +16,6 @@ extension Complex {
     }
 }
 
-extension Complex.Number {
-
-    @inlinable
-    public var realValue: Scalar { real.value }
-
-    @inlinable
-    public var imaginaryValue: Scalar { imaginary.value }
-}
-
 extension Complex.Number where Scalar: BinaryFloatingPoint {
 
     @inlinable

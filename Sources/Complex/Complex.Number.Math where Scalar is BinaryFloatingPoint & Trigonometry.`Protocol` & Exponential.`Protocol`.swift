@@ -81,3 +81,25 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
         return complex.math.sinh() / complex.math.cosh()
     }
 }
+
+extension Complex.Number.Math
+where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Protocol` {
+
+    @inlinable
+    public func sin() -> Complex.Number<Scalar> {
+
+        let iz = Complex.Number(-complex.imaginary._value, complex.real._value)
+        let w = iz.math.sinh()
+
+        return Complex.Number(w.imaginary._value, -w.real._value)
+    }
+
+    @inlinable
+    public func tan() -> Complex.Number<Scalar> {
+
+        let iz = Complex.Number(-complex.imaginary._value, complex.real._value)
+        let w = iz.math.tanh()
+
+        return Complex.Number(w.imaginary._value, -w.real._value)
+    }
+}

@@ -1,8 +1,9 @@
 public import Tolerance
 
-extension Complex.Number {
+extension Complex {
 
-    public struct Equals {
+    /// Approximate equality of complex numbers: `z.equals.approximate(w, tolerance: t)`.
+    public struct Equals<Scalar>: Sendable where Scalar: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>
 
@@ -13,17 +14,15 @@ extension Complex.Number {
     }
 }
 
-extension Complex.Number.Equals: Swift::Sendable where Scalar: Swift::Sendable {}
-
 extension Complex.Number {
 
     @inlinable
-    public var equals: Equals {
-        Equals(self)
+    public var equals: Complex.Equals<Scalar> {
+        Complex.Equals(self)
     }
 }
 
-extension Complex.Number.Equals where Scalar: BinaryFloatingPoint {
+extension Complex.Equals where Scalar: BinaryFloatingPoint {
     @inlinable
     public func approximate(
         _ other: Complex.Number<Scalar>,
@@ -65,43 +64,5 @@ extension Complex.Number.Equals where Scalar: BinaryFloatingPoint {
             Complex.Number<Scalar>._hypot(u / scale, v / scale)
         )
         return scaledDistance <= allowance.absolute / scale + allowance.relative * scaledLength
-    }
-}
-
-extension Complex.Number.Equals {
-
-    public struct Componentwise {
-        @usableFromInline
-        let complex: Complex.Number<Scalar>
-
-        @usableFromInline
-        internal init(_ complex: Complex.Number<Scalar>) {
-            self.complex = complex
-        }
-    }
-}
-
-extension Complex.Number.Equals.Componentwise: Swift::Sendable where Scalar: Swift::Sendable {}
-
-extension Complex.Number.Equals {
-
-    @inlinable
-    public var componentwise: Componentwise {
-        Componentwise(complex)
-    }
-}
-
-extension Complex.Number.Equals.Componentwise where Scalar: BinaryFloatingPoint {
-
-    @inlinable
-    public func approximate(
-        _ other: Complex.Number<Scalar>,
-        tolerance: Complex.Real<Scalar>
-    ) -> Bool {
-        guard let allowance = try? Tolerance<Scalar>(absolute: tolerance._value) else {
-            return false
-        }
-        return allowance.contains(complex.real._value, other.real._value)
-            && allowance.contains(complex.imaginary._value, other.imaginary._value)
     }
 }
