@@ -35,7 +35,7 @@ extension Complex.Number.Polar where Scalar: BinaryFloatingPoint {
 extension Complex.Number where Scalar: BinaryFloatingPoint & Trigonometry.Circular {
 
     @inlinable
-    public init(length: Complex.Number<Scalar>.Modulus.Value, phase: Radian<Scalar>) {
+    public init(length: Complex.Number<Scalar>.Modulus.Value, phase: Angle.Radian.Value<Scalar>) {
         let r = length.underlying
         let theta = phase.underlying
         self.init(
@@ -47,12 +47,12 @@ extension Complex.Number where Scalar: BinaryFloatingPoint & Trigonometry.Circul
 
 extension Complex.Number.Polar where Scalar: BinaryFloatingPoint & Trigonometry.Circular {
     @inlinable
-    public static func phase(of z: Complex.Number<Scalar>) -> Radian<Scalar> {
-        Radian(_unchecked: Scalar.atan2(z.imaginary._value, z.real._value))
+    public static func phase(of z: Complex.Number<Scalar>) -> Angle.Radian.Value<Scalar> {
+        Angle.Radian.Value(_unchecked: Scalar.atan2(z.imaginary._value, z.real._value))
     }
 
     @inlinable
-    public var phase: Radian<Scalar> {
+    public var phase: Angle.Radian.Value<Scalar> {
         Self.phase(of: complex)
     }
 

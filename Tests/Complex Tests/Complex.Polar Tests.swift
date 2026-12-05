@@ -50,7 +50,7 @@ extension `Complex.Polar Tests` {
         @Test
         func `Polar construction produces Cartesian components`() throws {
             let length = Complex.Number<Double>.Modulus.Value(5.0)
-            let phase: Radian<Double> = .pi.quarter
+            let phase: Angle.Radian.Value<Double> = .pi.quarter
 
             let z = Complex.Number(length: length, phase: phase)
 
