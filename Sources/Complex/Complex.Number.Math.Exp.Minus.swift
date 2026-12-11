@@ -1,6 +1,5 @@
 extension Complex.Number.Math.Exp {
 
-    /// `exp(z) - 1`, accurate near zero: `z.math.exp.minus.one()`.
     public struct Minus: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>

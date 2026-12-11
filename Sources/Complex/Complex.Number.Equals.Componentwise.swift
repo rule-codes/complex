@@ -1,6 +1,5 @@
 extension Complex.Number.Equals {
 
-    /// Approximate equality that checks each component on its own.
     public struct Componentwise: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>

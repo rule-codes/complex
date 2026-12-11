@@ -1,6 +1,5 @@
 extension Complex.Number.Math.Log {
 
-    /// `log(1 + z)`, accurate near zero: `z.math.log.one.plus()`.
     public struct One: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>

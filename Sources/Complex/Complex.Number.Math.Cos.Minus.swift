@@ -1,6 +1,5 @@
 extension Complex.Number.Math.Cos {
 
-    /// `cos(z) - 1`, accurate near zero: `z.math.cos.minus.one()`.
     public struct Minus: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>

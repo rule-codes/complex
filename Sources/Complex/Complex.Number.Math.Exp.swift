@@ -1,6 +1,5 @@
 extension Complex.Number.Math {
 
-    /// The exponential of a complex number: `z.math.exp()`.
     public struct Exp: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>

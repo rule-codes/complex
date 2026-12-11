@@ -1,6 +1,5 @@
 extension Complex.Number.Math {
 
-    /// A complex number to a power: `z.math.pow(w)`, `z.math.pow(n)`.
     public struct Pow: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>

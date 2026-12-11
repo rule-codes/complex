@@ -1,6 +1,5 @@
 extension Complex.Number.Math {
 
-    /// The cosine of a complex number: `z.math.cos()`.
     public struct Cos: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>

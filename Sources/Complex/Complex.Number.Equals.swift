@@ -2,7 +2,6 @@ public import Tolerance
 
 extension Complex.Number {
 
-    /// Approximate equality of complex numbers: `z.equals.approximate(w, tolerance: t)`.
     public struct Equals: Sendable {
         @usableFromInline
         let complex: Complex.Number<Scalar>
