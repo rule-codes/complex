@@ -36,12 +36,12 @@ extension Complex.Number.Equals where Scalar: BinaryFloatingPoint {
         absolute: Complex.Real<Scalar>,
         relative: Complex.Real<Scalar> = .zero
     ) -> Bool {
-        guard
-            let allowance = try? Tolerance<Scalar>(
-                absolute: absolute._value,
-                relative: relative._value
-            )
-        else { return false }
+        let allowance: Tolerance<Scalar>
+        do throws(Tolerance<Scalar>.Error) {
+            allowance = try Tolerance<Scalar>(absolute: absolute._value, relative: relative._value)
+        } catch {
+            return false
+        }
         if complex == other { return true }
         guard complex.isFinite && other.isFinite else { return false }
         let x = complex.real._value

@@ -30,10 +30,11 @@ extension Complex.Imaginary.Equals where Scalar: BinaryFloatingPoint {
         _ other: Complex.Imaginary<Scalar>,
         tolerance: Complex.Real<Scalar>
     ) -> Bool {
-        (try? Tolerance<Scalar>(absolute: tolerance._value))?.contains(
-            imaginary._value,
-            other._value
-        ) ?? false
+        do throws(Tolerance<Scalar>.Error) {
+            return try Tolerance<Scalar>(absolute: tolerance._value).contains(imaginary._value, other._value)
+        } catch {
+            return false
+        }
     }
 
     @inlinable
@@ -42,7 +43,11 @@ extension Complex.Imaginary.Equals where Scalar: BinaryFloatingPoint {
         absolute: Complex.Real<Scalar>,
         relative: Complex.Real<Scalar> = .zero
     ) -> Bool {
-        (try? Tolerance<Scalar>(absolute: absolute._value, relative: relative._value))?
-            .contains(imaginary._value, other._value) ?? false
+        do throws(Tolerance<Scalar>.Error) {
+            return try Tolerance<Scalar>(absolute: absolute._value, relative: relative._value)
+                .contains(imaginary._value, other._value)
+        } catch {
+            return false
+        }
     }
 }

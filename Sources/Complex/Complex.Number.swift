@@ -14,17 +14,6 @@ extension Complex {
     }
 }
 
-extension Complex.Number {
-
-    @available(*, deprecated, renamed: "real.value")
-    @inlinable
-    public var realValue: Scalar { real.value }
-
-    @available(*, deprecated, renamed: "imaginary.value")
-    @inlinable
-    public var imaginaryValue: Scalar { imaginary.value }
-}
-
 extension Complex.Number where Scalar: BinaryFloatingPoint {
 
     @inlinable
@@ -90,7 +79,7 @@ extension Complex.Number: Swift::Equatable where Scalar: Swift::Equatable {
 }
 
 extension Complex.Number: Swift::ExpressibleByFloatLiteral
-where Scalar: Swift::ExpressibleByFloatLiteral & BinaryFloatingPoint {
+where Scalar: BinaryFloatingPoint {
 
     @inlinable
     public init(floatLiteral value: Scalar.FloatLiteralType) {
@@ -99,7 +88,7 @@ where Scalar: Swift::ExpressibleByFloatLiteral & BinaryFloatingPoint {
 }
 
 extension Complex.Number: Swift::ExpressibleByIntegerLiteral
-where Scalar: Swift::ExpressibleByIntegerLiteral & BinaryFloatingPoint {
+where Scalar: BinaryFloatingPoint {
 
     @inlinable
     public init(integerLiteral value: Scalar.IntegerLiteralType) {

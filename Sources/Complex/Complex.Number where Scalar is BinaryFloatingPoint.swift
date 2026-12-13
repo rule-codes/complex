@@ -210,3 +210,73 @@ extension Complex.Number where Scalar: BinaryFloatingPoint {
         Self.reciprocal(of: self)
     }
 }
+
+extension Complex.Number where Scalar: BinaryFloatingPoint {
+
+    public var description: String {
+        if real._value.isInfinite || imaginary._value.isInfinite { return "inf" }
+        if real._value.isNaN || imaginary._value.isNaN { return "nan" }
+        return "(\(real._value), \(imaginary._value))"
+    }
+}
+
+extension Complex.Number where Scalar: BinaryFloatingPoint {
+
+    @inlinable
+    internal static func _hypot(_ x: Scalar, _ y: Scalar) -> Scalar {
+        if x.isInfinite || y.isInfinite { return .infinity }
+        if x.isNaN || y.isNaN { return .nan }
+        let large = max(x.magnitude, y.magnitude)
+        guard large != 0 else { return 0 }
+        let exponent = large.exponent
+        let a = Scalar(sign: .plus, exponent: -exponent, significand: x.magnitude)
+        let b = Scalar(sign: .plus, exponent: -exponent, significand: y.magnitude)
+        let square = (a * a).addingProduct(b, b)
+        return Scalar(sign: .plus, exponent: exponent, significand: square.squareRoot())
+    }
+}
+
+extension Complex.Number where Scalar: BinaryFloatingPoint {
+
+    @inlinable
+    public var isFinite: Bool {
+        real.isFinite && imaginary.isFinite
+    }
+
+    @inlinable
+    public var isZero: Bool {
+        real.isZero && imaginary.isZero
+    }
+
+    @inlinable
+    public var isNormal: Bool {
+        isFinite && (real.isNormal || imaginary.isNormal)
+    }
+
+    @inlinable
+    public var isSubnormal: Bool {
+        isFinite && !isNormal && !isZero
+    }
+
+    @inlinable
+    public static var infinity: Self {
+        Self(.infinity, 0)
+    }
+}
+
+extension Complex.Number where Scalar: BinaryFloatingPoint {
+
+    @inlinable
+    public var normalized: Self? {
+        let length = magnitude()._value
+        if length.isNormal {
+            return Self(real._value / length, imaginary._value / length)
+        }
+        if isZero || !isFinite {
+            return nil
+        }
+
+        let scale = max(abs(real._value), abs(imaginary._value))
+        return Self(real._value / scale, imaginary._value / scale).normalized
+    }
+}

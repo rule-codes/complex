@@ -26,7 +26,10 @@ extension Complex.Number.Equals.Componentwise where Scalar: BinaryFloatingPoint 
         _ other: Complex.Number<Scalar>,
         tolerance: Complex.Real<Scalar>
     ) -> Bool {
-        guard let allowance = try? Tolerance<Scalar>(absolute: tolerance._value) else {
+        let allowance: Tolerance<Scalar>
+        do throws(Tolerance<Scalar>.Error) {
+            allowance = try Tolerance<Scalar>(absolute: tolerance._value)
+        } catch {
             return false
         }
         return allowance.contains(complex.real._value, other.real._value)

@@ -12,3 +12,9 @@ extension Complex.Number {
 }
 
 extension Complex.Number.Polar: Swift::Sendable where Scalar: Swift::Sendable {}
+
+extension Complex.Number {
+
+    @inlinable
+    public var polar: Polar { Polar(self) }
+}
