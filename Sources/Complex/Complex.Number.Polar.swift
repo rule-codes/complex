@@ -18,3 +18,6 @@ extension Complex.Number {
     @inlinable
     public var polar: Polar { Polar(self) }
 }
+
+extension Complex.Number.Polar: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Number.Polar: Swift.Hashable where Scalar: Swift.Hashable {}

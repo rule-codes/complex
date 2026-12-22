@@ -30,11 +30,7 @@ extension Complex.Imaginary.Equals where Scalar: BinaryFloatingPoint {
         _ other: Complex.Imaginary<Scalar>,
         tolerance: Complex.Real<Scalar>
     ) -> Bool {
-        do throws(Tolerance<Scalar>.Error) {
-            return try Tolerance<Scalar>(absolute: tolerance._value).contains(imaginary._value, other._value)
-        } catch {
-            return false
-        }
+        approximate(other, absolute: tolerance)
     }
 
     @inlinable
@@ -44,10 +40,13 @@ extension Complex.Imaginary.Equals where Scalar: BinaryFloatingPoint {
         relative: Complex.Real<Scalar> = .zero
     ) -> Bool {
         do throws(Tolerance<Scalar>.Error) {
-            return try Tolerance<Scalar>(absolute: absolute._value, relative: relative._value)
-                .contains(imaginary._value, other._value)
+            return try Tolerance<Scalar>(absolute: absolute.value, relative: relative.value)
+                .contains(imaginary.value, other.value)
         } catch {
             return false
         }
     }
 }
+
+extension Complex.Imaginary.Equals: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Imaginary.Equals: Swift.Hashable where Scalar: Swift.Hashable {}

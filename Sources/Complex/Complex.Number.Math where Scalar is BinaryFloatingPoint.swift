@@ -2,8 +2,8 @@ extension Complex.Number.Math where Scalar: BinaryFloatingPoint {
 
     @inlinable
     public func sqrt() -> Complex.Number<Scalar> {
-        let x = complex.real._value
-        let y = complex.imaginary._value
+        let x = complex.real.value
+        let y = complex.imaginary.value
         if y.isInfinite { return Complex.Number(.infinity, y) }
         if x.isInfinite {
             if x.sign == .plus {

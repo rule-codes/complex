@@ -42,20 +42,20 @@ extension `Complex.Division Tests` {
             let zero = Complex.Number<Double>.zero
 
             let finiteOverZero = Complex.Number(1.0, 2.0) / zero
-            #expect(finiteOverZero.real._value == .infinity)
-            #expect(finiteOverZero.imaginary._value == 0)
+            #expect(finiteOverZero.real.value == .infinity)
+            #expect(finiteOverZero.imaginary.value == 0)
 
             let infiniteOverZero = Complex.Number(-Double.infinity, Double.nan) / zero
-            #expect(infiniteOverZero.real._value == .infinity)
-            #expect(infiniteOverZero.imaginary._value == 0)
+            #expect(infiniteOverZero.real.value == .infinity)
+            #expect(infiniteOverZero.imaginary.value == 0)
 
             let zeroOverZero = zero / zero
-            #expect(zeroOverZero.real._value.isNaN)
-            #expect(zeroOverZero.imaginary._value.isNaN)
+            #expect(zeroOverZero.real.value.isNaN)
+            #expect(zeroOverZero.imaginary.value.isNaN)
 
             let nanOverZero = Complex.Number(Double.nan, 1.0) / zero
-            #expect(nanOverZero.real._value.isNaN)
-            #expect(nanOverZero.imaginary._value.isNaN)
+            #expect(nanOverZero.real.value.isNaN)
+            #expect(nanOverZero.imaginary.value.isNaN)
         }
 
         @Test
@@ -140,11 +140,11 @@ extension `Complex.Division Tests` {
 
             let overTiny = infinite / tiny
             #expect(!overTiny.isFinite)
-            #expect(overTiny.real._value == .infinity)
+            #expect(overTiny.real.value == .infinity)
 
             let infOverInf = infinite / infinite
-            #expect(infOverInf.real._value.isNaN)
-            #expect(infOverInf.imaginary._value.isNaN)
+            #expect(infOverInf.real.value.isNaN)
+            #expect(infOverInf.imaginary.value.isNaN)
 
             let finiteOverInf = Complex.Number(1.0, 2.0) / infinite
             #expect(finiteOverInf.isZero)

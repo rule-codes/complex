@@ -41,5 +41,24 @@ extension `Complex Elementary Boundary Tests` {
             #expect(tangent.real.value == 1 && tangent.imaginary.value > 0)
             #expect(negative.math.tanh().imaginary.value == tangent.imaginary.value)
         }
+
+        @Test func `The hyperbolic sine of an infinite imaginary part is undefined except on the axis`() {
+            let axis = Complex.Number(-0.0, Double.infinity).math.sinh()
+            #expect(axis.real.value == 0 && axis.real.value.sign == .minus && axis.imaginary.value.isNaN)
+            let finite = Complex.Number(1.0, Double.infinity).math.sinh()
+            #expect(finite.real.value.isNaN && finite.imaginary.value.isNaN)
+        }
+
+        @Test func `The logarithm of a number near the unit circle keeps its small real part`() {
+            let value = Complex.Number(0.8, 0.6).math.log()
+            #expect(value.real.value != 0 && value.real.value.magnitude < 1e-16)
+            #expect(value.imaginary.equals.approximate(0.643_501_108_793_284_4, tolerance: 1e-15))
+        }
+
+        @Test func `The cosine less one keeps the small result that a subtraction loses`() {
+            let small = Complex.Number(1e-10, 0.0)
+            #expect(small.math.cos().real.value - 1 == 0)
+            #expect(small.math.cos.minus.one().real.equals.approximate(-5e-21, absolute: 0, relative: 1e-15))
+        }
     }
 }

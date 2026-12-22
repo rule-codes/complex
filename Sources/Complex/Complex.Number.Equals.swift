@@ -38,16 +38,16 @@ extension Complex.Number.Equals where Scalar: BinaryFloatingPoint {
     ) -> Bool {
         let allowance: Tolerance<Scalar>
         do throws(Tolerance<Scalar>.Error) {
-            allowance = try Tolerance<Scalar>(absolute: absolute._value, relative: relative._value)
+            allowance = try Tolerance<Scalar>(absolute: absolute.value, relative: relative.value)
         } catch {
             return false
         }
         if complex == other { return true }
         guard complex.isFinite && other.isFinite else { return false }
-        let x = complex.real._value
-        let y = complex.imaginary._value
-        let u = other.real._value
-        let v = other.imaginary._value
+        let x = complex.real.value
+        let y = complex.imaginary.value
+        let u = other.real.value
+        let v = other.imaginary.value
         let dx = x - u
         let dy = y - v
         let distance = Complex.Number<Scalar>._hypot(dx, dy)
@@ -65,3 +65,6 @@ extension Complex.Number.Equals where Scalar: BinaryFloatingPoint {
         return scaledDistance <= allowance.absolute / scale + allowance.relative * scaledLength
     }
 }
+
+extension Complex.Number.Equals: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Number.Equals: Swift.Hashable where Scalar: Swift.Hashable {}

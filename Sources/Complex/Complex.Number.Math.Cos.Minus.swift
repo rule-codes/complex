@@ -29,3 +29,6 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
         return (sinHalf * sinHalf).scalar.multiply(by: Complex.Real(Scalar(-2)))
     }
 }
+
+extension Complex.Number.Math.Cos.Minus: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Number.Math.Cos.Minus: Swift.Hashable where Scalar: Swift.Hashable {}

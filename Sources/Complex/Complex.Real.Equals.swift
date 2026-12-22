@@ -27,11 +27,7 @@ extension Complex.Real.Equals where Scalar: BinaryFloatingPoint {
 
     @inlinable
     public func approximate(_ other: Complex.Real<Scalar>, tolerance: Complex.Real<Scalar>) -> Bool {
-        do throws(Tolerance<Scalar>.Error) {
-            return try Tolerance<Scalar>(absolute: tolerance._value).contains(real._value, other._value)
-        } catch {
-            return false
-        }
+        approximate(other, absolute: tolerance)
     }
 
     @inlinable
@@ -41,10 +37,13 @@ extension Complex.Real.Equals where Scalar: BinaryFloatingPoint {
         relative: Complex.Real<Scalar> = .zero
     ) -> Bool {
         do throws(Tolerance<Scalar>.Error) {
-            return try Tolerance<Scalar>(absolute: absolute._value, relative: relative._value)
-                .contains(real._value, other._value)
+            return try Tolerance<Scalar>(absolute: absolute.value, relative: relative.value)
+                .contains(real.value, other.value)
         } catch {
             return false
         }
     }
 }
+
+extension Complex.Real.Equals: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Real.Equals: Swift.Hashable where Scalar: Swift.Hashable {}

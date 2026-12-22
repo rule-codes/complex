@@ -28,11 +28,14 @@ extension Complex.Number.Equals.Componentwise where Scalar: BinaryFloatingPoint 
     ) -> Bool {
         let allowance: Tolerance<Scalar>
         do throws(Tolerance<Scalar>.Error) {
-            allowance = try Tolerance<Scalar>(absolute: tolerance._value)
+            allowance = try Tolerance<Scalar>(absolute: tolerance.value)
         } catch {
             return false
         }
-        return allowance.contains(complex.real._value, other.real._value)
-            && allowance.contains(complex.imaginary._value, other.imaginary._value)
+        return allowance.contains(complex.real.value, other.real.value)
+            && allowance.contains(complex.imaginary.value, other.imaginary.value)
     }
 }
+
+extension Complex.Number.Equals.Componentwise: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Number.Equals.Componentwise: Swift.Hashable where Scalar: Swift.Hashable {}

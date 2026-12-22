@@ -23,12 +23,12 @@ extension Complex.Number.Math.Exp.Minus
 where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protocol` {
     @inlinable
     public func one() -> Complex.Number<Scalar> {
-        let x = complex.real._value
-        let y = complex.imaginary._value
+        let x = complex.real.value
+        let y = complex.imaginary.value
         if y == 0 { return Complex.Number(Scalar.expm1(x), y) }
         if !complex.isFinite || x >= Scalar.log(Scalar.greatestFiniteMagnitude) - 1 {
             let value = complex.math.exp()
-            return Complex.Number(value.real._value - 1, value.imaginary._value)
+            return Complex.Number(value.real.value - 1, value.imaginary.value)
         }
         let sinHalfY = Scalar.sin(y / 2)
         let cosm1 = -2 * sinHalfY * sinHalfY
@@ -37,3 +37,6 @@ where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protoco
         return Complex.Number(real, imaginary)
     }
 }
+
+extension Complex.Number.Math.Exp.Minus: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Number.Math.Exp.Minus: Swift.Hashable where Scalar: Swift.Hashable {}

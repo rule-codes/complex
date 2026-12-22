@@ -26,8 +26,8 @@ where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protoco
     public func callAsFunction() -> Complex.Number<Scalar> {
         let z = complex
 
-        let x = z.real._value
-        let y = z.imaginary._value
+        let x = z.real.value
+        let y = z.imaginary.value
 
         let phase = Scalar.atan2(y, x)
         if x.isInfinite || y.isInfinite { return Complex.Number(.infinity, phase) }
@@ -56,3 +56,6 @@ where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protoco
         )
     }
 }
+
+extension Complex.Number.Math.Log: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Number.Math.Log: Swift.Hashable where Scalar: Swift.Hashable {}

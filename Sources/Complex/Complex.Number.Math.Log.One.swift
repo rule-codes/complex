@@ -26,8 +26,8 @@ where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protoco
     public func plus() -> Complex.Number<Scalar> {
         let z = complex
 
-        let x = z.real._value
-        let y = z.imaginary._value
+        let x = z.real.value
+        let y = z.imaginary.value
 
         guard 2 * abs(x) < 1 && abs(y) < 1 else {
             return Complex.Number(1 + x, y).math.log()
@@ -47,3 +47,6 @@ where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protoco
         )
     }
 }
+
+extension Complex.Number.Math.Log.One: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Number.Math.Log.One: Swift.Hashable where Scalar: Swift.Hashable {}

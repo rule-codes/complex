@@ -25,7 +25,10 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
     @inlinable
     public func callAsFunction() -> Complex.Number<Scalar> {
 
-        let iz = Complex.Number(-complex.imaginary._value, complex.real._value)
+        let iz = Complex.Number(-complex.imaginary.value, complex.real.value)
         return iz.math.cosh()
     }
 }
+
+extension Complex.Number.Math.Cos: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Number.Math.Cos: Swift.Hashable where Scalar: Swift.Hashable {}

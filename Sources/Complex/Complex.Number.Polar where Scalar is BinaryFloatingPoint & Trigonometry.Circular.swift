@@ -4,7 +4,7 @@ public import Tagged
 extension Complex.Number.Polar where Scalar: BinaryFloatingPoint & Trigonometry.Circular {
     @inlinable
     public static func phase(of z: Complex.Number<Scalar>) -> Angle.Radian.Value<Scalar> {
-        Angle.Radian.Value(_unchecked: Scalar.atan2(z.imaginary._value, z.real._value))
+        Angle.Radian.Value(_unchecked: Scalar.atan2(z.imaginary.value, z.real.value))
     }
 
     @inlinable

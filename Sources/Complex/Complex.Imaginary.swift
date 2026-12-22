@@ -1,22 +1,12 @@
 extension Complex {
 
     public struct Imaginary<Scalar>: Sendable where Scalar: Sendable {
-        @usableFromInline
-        internal var _value: Scalar
+        public var value: Scalar
 
         @inlinable
         public init(_ value: Scalar) {
-            self._value = value
+            self.value = value
         }
-    }
-}
-
-extension Complex.Imaginary {
-
-    @inlinable
-    public var value: Scalar {
-        @inline(always) get { _value }
-        @inline(always) set { _value = newValue }
     }
 }
 
@@ -36,28 +26,16 @@ extension Complex.Imaginary where Scalar: BinaryFloatingPoint {
 extension Complex.Imaginary where Scalar: BinaryFloatingPoint {
 
     @inlinable
-    public var isFinite: Bool { _value.isFinite }
+    public var isFinite: Bool { value.isFinite }
 
     @inlinable
-    public var isZero: Bool { _value == 0 }
+    public var isZero: Bool { value == 0 }
 
     @inlinable
-    public var isNormal: Bool { _value.isNormal }
+    public var isNormal: Bool { value.isNormal }
 
     @inlinable
-    public var isSubnormal: Bool { _value.isSubnormal }
-
-    @inlinable
-    public var isNaN: Bool { _value.isNaN }
-
-    @inlinable
-    public var isInfinite: Bool { _value.isInfinite }
-
-    @inlinable
-    public var sign: FloatingPointSign { _value.sign }
-
-    @inlinable
-    public var abs: Complex.Real<Scalar> { Complex.Real(Swift::abs(_value)) }
+    public var abs: Complex.Real<Scalar> { Complex.Real(Swift::abs(value)) }
 }
 
 #if !hasFeature(Embedded)
@@ -65,7 +43,7 @@ extension Complex.Imaginary where Scalar: BinaryFloatingPoint {
     where Scalar: Swift::CustomDebugStringConvertible {
 
         @inlinable
-        public var debugDescription: String { "Imaginary(\(String(reflecting: _value)))" }
+        public var debugDescription: String { "Imaginary(\(String(reflecting: value)))" }
     }
 #endif
 
@@ -73,7 +51,7 @@ extension Complex.Imaginary: Swift::CustomStringConvertible
 where Scalar: Swift::CustomStringConvertible {
 
     @inlinable
-    public var description: String { "\(_value.description)i" }
+    public var description: String { "\(value.description)i" }
 }
 
 extension Complex.Imaginary: Swift::ExpressibleByFloatLiteral

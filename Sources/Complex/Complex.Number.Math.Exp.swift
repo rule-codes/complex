@@ -23,8 +23,8 @@ extension Complex.Number.Math.Exp
 where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protocol` {
     @inlinable
     public func callAsFunction() -> Complex.Number<Scalar> {
-        let x = complex.real._value
-        let y = complex.imaginary._value
+        let x = complex.real.value
+        let y = complex.imaginary.value
         if y == 0 { return Complex.Number(Scalar.exp(x), y) }
         if !y.isFinite {
             if x == -.infinity { return .zero }
@@ -38,3 +38,6 @@ where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protoco
         )
     }
 }
+
+extension Complex.Number.Math.Exp: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Number.Math.Exp: Swift.Hashable where Scalar: Swift.Hashable {}

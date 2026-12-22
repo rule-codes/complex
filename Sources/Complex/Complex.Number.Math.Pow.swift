@@ -25,7 +25,7 @@ where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protoco
     public func callAsFunction(_ w: Complex.Number<Scalar>) -> Complex.Number<Scalar> {
         let z = complex
         if w.isZero { return .one }
-        if z.isZero { return w.real._value > 0 ? .zero : .infinity }
+        if z.isZero { return w.real.value > 0 ? .zero : .infinity }
         return (w * z.math.log()).math.exp()
     }
 }
@@ -47,3 +47,6 @@ extension Complex.Number.Math.Pow where Scalar: BinaryFloatingPoint {
         return result
     }
 }
+
+extension Complex.Number.Math.Pow: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Number.Math.Pow: Swift.Hashable where Scalar: Swift.Hashable {}

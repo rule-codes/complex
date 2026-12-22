@@ -21,3 +21,6 @@ extension Complex.Number {
         Math(self)
     }
 }
+
+extension Complex.Number.Math: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Number.Math: Swift.Hashable where Scalar: Swift.Hashable {}

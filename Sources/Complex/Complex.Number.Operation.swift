@@ -27,7 +27,7 @@ extension Complex.Number.Operation where Scalar: BinaryFloatingPoint {
     public func multiply(by value: Complex.Real<Scalar>) -> Complex.Number<Scalar> {
         Complex.Number(
             real: complex.real * value,
-            imaginary: Complex.Imaginary(complex.imaginary._value * value._value)
+            imaginary: Complex.Imaginary(complex.imaginary.value * value.value)
         )
     }
 
@@ -35,7 +35,10 @@ extension Complex.Number.Operation where Scalar: BinaryFloatingPoint {
     public func divide(by value: Complex.Real<Scalar>) -> Complex.Number<Scalar> {
         Complex.Number(
             real: complex.real / value,
-            imaginary: Complex.Imaginary(complex.imaginary._value / value._value)
+            imaginary: Complex.Imaginary(complex.imaginary.value / value.value)
         )
     }
 }
+
+extension Complex.Number.Operation: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Complex.Number.Operation: Swift.Hashable where Scalar: Swift.Hashable {}

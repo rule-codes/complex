@@ -2,8 +2,8 @@ extension Complex.Number.Math
 where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Protocol` {
     @inlinable
     public func cosh() -> Complex.Number<Scalar> {
-        let x = complex.real._value
-        let y = complex.imaginary._value
+        let x = complex.real.value
+        let y = complex.imaginary.value
         let sign = Scalar(signOf: x, magnitudeOf: 1)
         if y == 0 { return Complex.Number(Scalar.cosh(x), x.isNaN ? y : sign * y) }
         if !y.isFinite {
@@ -31,8 +31,8 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
 
     @inlinable
     public func sinh() -> Complex.Number<Scalar> {
-        let x = complex.real._value
-        let y = complex.imaginary._value
+        let x = complex.real.value
+        let y = complex.imaginary.value
         if y == 0 { return Complex.Number(Scalar.sinh(x), y) }
         if !y.isFinite {
             if x.isInfinite || x == 0 { return Complex.Number(x, .nan) }
@@ -59,8 +59,8 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
 
     @inlinable
     public func tanh() -> Complex.Number<Scalar> {
-        let x = complex.real._value
-        let y = complex.imaginary._value
+        let x = complex.real.value
+        let y = complex.imaginary.value
         if y == 0 { return Complex.Number(Scalar.tanh(x), y) }
         if x.isInfinite {
             let phase = y.isFinite ? Scalar.sin(y) * Scalar.cos(y) : 0
@@ -88,19 +88,19 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
     @inlinable
     public func sin() -> Complex.Number<Scalar> {
 
-        let iz = Complex.Number(-complex.imaginary._value, complex.real._value)
+        let iz = Complex.Number(-complex.imaginary.value, complex.real.value)
         let w = iz.math.sinh()
 
-        return Complex.Number(w.imaginary._value, -w.real._value)
+        return Complex.Number(w.imaginary.value, -w.real.value)
     }
 
     @inlinable
     public func tan() -> Complex.Number<Scalar> {
 
-        let iz = Complex.Number(-complex.imaginary._value, complex.real._value)
+        let iz = Complex.Number(-complex.imaginary.value, complex.real.value)
         let w = iz.math.tanh()
 
-        return Complex.Number(w.imaginary._value, -w.real._value)
+        return Complex.Number(w.imaginary.value, -w.real.value)
     }
 }
 
@@ -115,8 +115,8 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
         let sqrt1mz = (one - z).math.sqrt()
         let sqrt1pz = (one + z).math.sqrt()
 
-        let realPart = 2 * Scalar.atan2(sqrt1mz.real._value, sqrt1pz.real._value)
-        let imagPart = Scalar.asinh((sqrt1pz.conjugate * sqrt1mz).imaginary._value)
+        let realPart = 2 * Scalar.atan2(sqrt1mz.real.value, sqrt1pz.real.value)
+        let imagPart = Scalar.asinh((sqrt1pz.conjugate * sqrt1mz).imaginary.value)
 
         return Complex.Number(realPart, imagPart)
     }
@@ -129,8 +129,8 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
         let sqrt1mz = (one - z).math.sqrt()
         let sqrt1pz = (one + z).math.sqrt()
 
-        let realPart = Scalar.atan2(z.real._value, (sqrt1mz * sqrt1pz).real._value)
-        let imagPart = Scalar.asinh((sqrt1mz.conjugate * sqrt1pz).imaginary._value)
+        let realPart = Scalar.atan2(z.real.value, (sqrt1mz * sqrt1pz).real.value)
+        let imagPart = Scalar.asinh((sqrt1mz.conjugate * sqrt1pz).imaginary.value)
 
         return Complex.Number(realPart, imagPart)
     }
@@ -138,10 +138,10 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
     @inlinable
     public func atan() -> Complex.Number<Scalar> {
 
-        let iz = Complex.Number(-complex.imaginary._value, complex.real._value)
+        let iz = Complex.Number(-complex.imaginary.value, complex.real.value)
         let w = iz.math.atanh()
 
-        return Complex.Number(w.imaginary._value, -w.real._value)
+        return Complex.Number(w.imaginary.value, -w.real.value)
     }
 
     @inlinable
@@ -152,8 +152,8 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
         let sqrtZm1 = (z - one).math.sqrt()
         let sqrtZp1 = (z + one).math.sqrt()
 
-        let realPart = Scalar.asinh((sqrtZm1.conjugate * sqrtZp1).real._value)
-        let imagPart = 2 * Scalar.atan2(sqrtZm1.imaginary._value, sqrtZp1.real._value)
+        let realPart = Scalar.asinh((sqrtZm1.conjugate * sqrtZp1).real.value)
+        let imagPart = 2 * Scalar.atan2(sqrtZm1.imaginary.value, sqrtZp1.real.value)
 
         return Complex.Number(realPart, imagPart)
     }
@@ -161,10 +161,10 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
     @inlinable
     public func asinh() -> Complex.Number<Scalar> {
 
-        let iz = Complex.Number(-complex.imaginary._value, complex.real._value)
+        let iz = Complex.Number(-complex.imaginary.value, complex.real.value)
         let w = iz.math.asin()
 
-        return Complex.Number(w.imaginary._value, -w.real._value)
+        return Complex.Number(w.imaginary.value, -w.real.value)
     }
 
     @inlinable
