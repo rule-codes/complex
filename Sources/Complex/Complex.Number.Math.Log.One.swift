@@ -29,11 +29,12 @@ where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protoco
         let x = z.real.value
         let y = z.imaginary.value
 
-        guard 2 * abs(x) < 1 && abs(y) < 1 else {
-            return Complex.Number(1 + x, y).math.log()
+        let half: Scalar = 0.5
+        guard x.exponentBitPattern < half.exponentBitPattern && y.magnitude < 1 else {
+            return Complex.Number(1.0 + x, y).math.log()
         }
 
-        let onePlusX = 1 + x
+        let onePlusX = 1.0 + x
         let phase = Scalar.atan2(y, onePlusX)
 
         let xp2 = Addition.augmented(large: Scalar(2), small: x)

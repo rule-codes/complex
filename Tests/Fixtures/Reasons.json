@@ -1,0 +1,16 @@
+[
+  {
+    "place": "Sources/Complex/Complex.Number where Scalar is BinaryFloatingPoint.swift rescaledDivide arithmetic",
+    "digest": "6176e4a7ad8002ad-227b7296949ba41a",
+    "claim": "safe",
+    "reason": "wMagnitude is the larger magnitude of w. The guards of rescaledDivide returned before for a w that is zero (`w.isZero`), not finite (`!w.isFinite`) or subnormal (`wMagnitude < Scalar.leastNormalMagnitude`), so its exponent is that of a normal finite number. Every floating-point type of the standard library has Int as its Exponent and an exponent of at most 16383 in size, so three times it is far below the largest Int.",
+    "writer": 10002
+  },
+  {
+    "place": "Sources/Complex/Complex.Number where Scalar is BinaryFloatingPoint.swift rescaledDivide arithmetic",
+    "digest": "988e817ef8f0fe8b-227b7296949ba41a",
+    "claim": "safe",
+    "reason": "wMagnitude is the larger magnitude of w. The guards of rescaledDivide returned before for a w that is zero (`w.isZero`), not finite (`!w.isFinite`) or subnormal (`wMagnitude < Scalar.leastNormalMagnitude`), so its exponent is that of a normal finite number. The product divided is at most 49149 in size for every floating-point type of the standard library, and the divisor is the literal 4, neither 0 nor -1, so the division always has a result.",
+    "writer": 10002
+  }
+]

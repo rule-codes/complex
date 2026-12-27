@@ -71,12 +71,12 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
         }
         guard complex.isFinite else { return Complex.Number(.nan, .nan) }
         if x.magnitude >= -Scalar.log(Scalar.ulpOfOne) {
-            let decay = Scalar.exp(-2 * x.magnitude)
+            let decay = Scalar.exp(-2.0 * x.magnitude)
             let sine = Scalar.sin(y)
             let cosine = Scalar.cos(y)
-            let denominator = 1 + 2 * (cosine * cosine - sine * sine) * decay + decay * decay
-            let real = Scalar(signOf: x, magnitudeOf: (1 - decay * decay) / denominator)
-            return Complex.Number(real, 4 * sine * cosine * decay / denominator)
+            let denominator = 1.0 + 2.0 * (cosine * cosine - sine * sine) * decay + decay * decay
+            let real = Scalar(signOf: x, magnitudeOf: (1.0 - decay * decay) / denominator)
+            return Complex.Number(real, 4.0 * sine * cosine * decay / denominator)
         }
         return complex.math.sinh() / complex.math.cosh()
     }
@@ -115,7 +115,7 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
         let sqrt1mz = (one - z).math.sqrt()
         let sqrt1pz = (one + z).math.sqrt()
 
-        let realPart = 2 * Scalar.atan2(sqrt1mz.real.value, sqrt1pz.real.value)
+        let realPart = 2.0 * Scalar.atan2(sqrt1mz.real.value, sqrt1pz.real.value)
         let imagPart = Scalar.asinh((sqrt1pz.conjugate * sqrt1mz).imaginary.value)
 
         return Complex.Number(realPart, imagPart)
@@ -153,7 +153,7 @@ where Scalar: BinaryFloatingPoint & Trigonometry.`Protocol` & Exponential.`Proto
         let sqrtZp1 = (z + one).math.sqrt()
 
         let realPart = Scalar.asinh((sqrtZm1.conjugate * sqrtZp1).real.value)
-        let imagPart = 2 * Scalar.atan2(sqrtZm1.imaginary.value, sqrtZp1.real.value)
+        let imagPart = 2.0 * Scalar.atan2(sqrtZm1.imaginary.value, sqrtZp1.real.value)
 
         return Complex.Number(realPart, imagPart)
     }

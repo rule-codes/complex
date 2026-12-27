@@ -228,11 +228,11 @@ extension Complex.Number where Scalar: BinaryFloatingPoint {
         if x.isNaN || y.isNaN { return .nan }
         let large = max(x.magnitude, y.magnitude)
         guard large != 0 else { return 0 }
-        let exponent = large.exponent
-        let a = Scalar(sign: .plus, exponent: -exponent, significand: x.magnitude)
-        let b = Scalar(sign: .plus, exponent: -exponent, significand: y.magnitude)
+        let unit = large.binade
+        let a = x.magnitude / unit
+        let b = y.magnitude / unit
         let square = (a * a).addingProduct(b, b)
-        return Scalar(sign: .plus, exponent: exponent, significand: square.squareRoot())
+        return square.squareRoot() * unit
     }
 }
 
@@ -276,7 +276,7 @@ extension Complex.Number where Scalar: BinaryFloatingPoint {
             return nil
         }
 
-        let scale = max(abs(real.value), abs(imaginary.value))
+        let scale = max(real.value.magnitude, imaginary.value.magnitude)
         return Self(real.value / scale, imaginary.value / scale).normalized
     }
 }

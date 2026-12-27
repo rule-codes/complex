@@ -4,8 +4,7 @@
     import Testing
 
     extension Allocations {
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let number: Complex.Number<Swift.Double> = .init(1.5, -2.25)
+        static let number: Complex.Number<Swift.Double> = .init(1.5, -2.25)
 
         @Test
         func `Complex.Number.debugDescription writes the scalar's type name and both parts`() {

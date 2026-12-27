@@ -35,7 +35,7 @@ extension Complex.Imaginary where Scalar: BinaryFloatingPoint {
     public var isNormal: Bool { value.isNormal }
 
     @inlinable
-    public var abs: Complex.Real<Scalar> { Complex.Real(Swift::abs(value)) }
+    public var abs: Complex.Real<Scalar> { Complex.Real(value.magnitude) }
 }
 
 #if !hasFeature(Embedded)

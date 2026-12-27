@@ -54,7 +54,6 @@ extension Complex.Number.Equals where Scalar: BinaryFloatingPoint {
         if distance.isFinite && distance <= allowance.absolute { return true }
         if allowance.relative == 0 { return false }
         let scale = max(max(x.magnitude, y.magnitude), max(u.magnitude, v.magnitude))
-        guard scale != 0 else { return true }
         let sx = dx.isFinite ? dx / scale : x / scale - u / scale
         let sy = dy.isFinite ? dy / scale : y / scale - v / scale
         let scaledDistance = Complex.Number<Scalar>._hypot(sx, sy)

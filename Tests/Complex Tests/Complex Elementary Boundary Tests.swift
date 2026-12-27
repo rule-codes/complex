@@ -60,5 +60,83 @@ extension `Complex Elementary Boundary Tests` {
             #expect(small.math.cos().real.value - 1 == 0)
             #expect(small.math.cos.minus.one().real.equals.approximate(-5e-21, absolute: 0, relative: 1e-15))
         }
+
+        @Test func `Exponentials stay finite where only the real exponential overflows`() {
+            let exponential = Complex.Number(709.5, 1.0).math.exp()
+            let expected = Complex.Number(7.321_022_327_454_795e307, 1.140_181_672_514_911e308)
+            #expect(exponential.equals.approximate(expected, absolute: 0, relative: 1e-12))
+            let difference = Complex.Number(709.5, 1.0).math.exp.minus.one()
+            #expect(difference.equals.approximate(expected, absolute: 0, relative: 1e-12))
+
+            let steep = Complex.Number(711.0, 1.5).math.exp()
+            #expect(steep.real.equals.approximate(4.295_606_674_713_004e307, absolute: 0, relative: 1e-12))
+            #expect(steep.imaginary.value == .infinity)
+
+            let cosine = Complex.Number(710.0, 1.0).math.cosh()
+            let half = Complex.Number(6.035_162_617_272_641e307, 9.399_208_879_688_907e307)
+            #expect(cosine.equals.approximate(half, absolute: 0, relative: 1e-12))
+            let tiny = Complex.Number(1450.0, Double.leastNonzeroMagnitude).math.cosh()
+            #expect(
+                tiny.imaginary.equals.approximate(1.317_508_485_316_817e306, absolute: 0, relative: 1e-12)
+            )
+        }
+
+        @Test func `The exponential less one keeps the small result that a subtraction loses`() {
+            let small = Complex.Number(1e-10, 1e-10).math.exp.minus.one()
+            #expect(small.real.equals.approximate(1e-10, absolute: 0, relative: 1e-14))
+            #expect(small.imaginary.equals.approximate(1.000_000_000_1e-10, absolute: 0, relative: 1e-14))
+        }
+
+        @Test func `The logarithm of one plus a value is finite beside its pole`() {
+            let offset = Double(sign: .plus, exponent: -30, significand: 1)
+            let value = Complex.Number(offset - 1, 0.0).math.log.one.plus()
+            #expect(value.real.equals.approximate(-20.794_415_416_798_36, absolute: 0, relative: 1e-14))
+            #expect(value.imaginary.value == 0)
+        }
+
+        @Test func `Exponentials without a limit are undefined`() {
+            let growing = Complex.Number(Double.infinity, Double.infinity).math.exp()
+            #expect(growing.real.value == .infinity && growing.imaginary.value.isNaN)
+            for value in [Complex.Number(1.0, Double.infinity), Complex.Number(Double.nan, 1.0)] {
+                let exponential = value.math.exp()
+                #expect(exponential.real.value.isNaN && exponential.imaginary.value.isNaN)
+            }
+        }
+
+        @Test func `Hyperbolic functions of undefined values keep only the components that have a limit`() {
+            let axis = Complex.Number(Double.nan, -0.0).math.cosh()
+            #expect(axis.real.value.isNaN && axis.imaginary.value == 0)
+            #expect(axis.imaginary.value.sign == .minus)
+            let infinite = Complex.Number(-Double.infinity, Double.infinity).math.cosh()
+            #expect(infinite.real.value == .infinity && infinite.imaginary.value.isNaN)
+            let zero = Complex.Number(0.0, Double.infinity).math.cosh()
+            #expect(zero.real.value.isNaN && zero.imaginary.value == 0)
+
+            let finite = Complex.Number(1.0, Double.infinity)
+            let undefined = Complex.Number(Double.nan, 1.0)
+            let results = [
+                finite.math.cosh(), undefined.math.cosh(), undefined.math.sinh(),
+                finite.math.tanh(), undefined.math.tanh(),
+            ]
+            for result in results {
+                #expect(result.real.value.isNaN && result.imaginary.value.isNaN)
+            }
+        }
+
+        @Test func `The hyperbolic tangent tends to a signed one with a signed zero`() {
+            let first = Complex.Number(Double.infinity, 1.0).math.tanh()
+            #expect(first.real.value == 1 && first.imaginary.value == 0)
+            #expect(first.imaginary.value.sign == .plus)
+            let second = Complex.Number(-Double.infinity, 2.0).math.tanh()
+            #expect(second.real.value == -1 && second.imaginary.value == 0)
+            #expect(second.imaginary.value.sign == .minus)
+            let unbounded = Complex.Number(Double.infinity, Double.infinity).math.tanh()
+            #expect(unbounded.real.value == 1 && unbounded.imaginary.value == 0)
+        }
+
+        @Test func `The imaginary unit raised to itself is real`() {
+            let power = Complex.Number<Double>.i.math.pow(.i)
+            #expect(power.equals.approximate(0.207_879_576_350_761_9, tolerance: 1e-15))
+        }
     }
 }

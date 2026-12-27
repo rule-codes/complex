@@ -134,5 +134,38 @@ extension `Complex.Properties Tests` {
             #expect(z.equals.componentwise.approximate(w, tolerance: 1e-10))
             #expect(!z.equals.componentwise.approximate(w, tolerance: 1e-15))
         }
+
+        @Test
+        func `Normalization reaches unit magnitude where the length overflows or is subnormal`() throws {
+            let huge = Double.greatestFiniteMagnitude
+            let diagonal = try #require(Complex.Number(huge, -huge).normalized)
+            #expect(diagonal.real.equals.approximate(0.5.squareRoot().real, tolerance: 1e-15))
+            #expect(diagonal.imaginary.equals.approximate((-0.5.squareRoot()).i, tolerance: 1e-15))
+
+            let tiny = Double.leastNonzeroMagnitude
+            #expect(Complex.Number(0.0, -tiny).normalized == Complex.Number(0.0, -1.0))
+        }
+
+        @Test
+        func `Only a normal component is normal`() {
+            let one = 1.0
+            #expect(one.real.isNormal && one.i.isNormal)
+            let tiny = Double.leastNonzeroMagnitude
+            #expect(!tiny.real.isNormal && !tiny.i.isNormal)
+        }
+
+        @Test
+        func `A componentwise comparison with an invalid allowance never holds`() {
+            let z = Complex.Number(1.0, 2.0)
+            #expect(!z.equals.componentwise.approximate(z, tolerance: -1))
+            #expect(!z.equals.componentwise.approximate(z, tolerance: Complex.Real(Double.nan)))
+        }
+
+        @Test
+        func `An infinite value is close to no finite value`() {
+            let finite = Complex.Number(1.0, 2.0)
+            #expect(!Complex.Number.infinity.equals.approximate(finite, absolute: 1, relative: 1))
+            #expect(!finite.equals.approximate(.infinity, absolute: 1, relative: 1))
+        }
     }
 }

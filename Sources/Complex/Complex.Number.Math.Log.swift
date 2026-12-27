@@ -34,8 +34,8 @@ where Scalar: BinaryFloatingPoint & Trigonometry.Circular & Exponential.`Protoco
         if x.isNaN || y.isNaN { return Complex.Number(.nan, .nan) }
         if z.isZero { return Complex.Number(-.infinity, phase) }
 
-        let u = max(abs(x), abs(y))
-        let v = min(abs(x), abs(y))
+        let u = max(x.magnitude, y.magnitude)
+        let v = min(x.magnitude, y.magnitude)
 
         let r = v / u
         if u >= 1 || u >= u * u + v * v {

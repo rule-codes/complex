@@ -6,8 +6,7 @@ extension Complex.Number where Scalar: BinaryFloatingPoint & Exponential.`Protoc
         exponent: Scalar,
         halved: Bool = false
     ) -> Scalar {
-        if coefficient == 0 { return coefficient }
-        if exponent < Scalar.log(Scalar.greatestFiniteMagnitude) - 1 {
+        if exponent < Scalar.log(Scalar.greatestFiniteMagnitude) - 1.0 {
             let magnitude = Scalar.exp(exponent)
             return coefficient * (halved ? magnitude / 2 : magnitude)
         }

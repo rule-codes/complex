@@ -35,7 +35,7 @@ extension Complex.Real where Scalar: BinaryFloatingPoint {
     public var isNormal: Bool { value.isNormal }
 
     @inlinable
-    public var abs: Self { Self(Swift::abs(value)) }
+    public var abs: Self { Self(value.magnitude) }
 }
 
 extension Complex.Real: Swift::Comparable where Scalar: Swift::Comparable {

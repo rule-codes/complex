@@ -15,14 +15,13 @@ extension Complex.Number.Math where Scalar: BinaryFloatingPoint {
         if complex.isZero { return Complex.Number(0, y) }
 
         let scale = max(x.magnitude, y.magnitude)
-        let exponent = scale.exponent
-        let evenExponent = exponent - (exponent & 1)
-        let a = Scalar(sign: .plus, exponent: -evenExponent, significand: x.magnitude)
-        let b = Scalar(sign: .plus, exponent: -evenExponent, significand: y.magnitude)
+        let unit = Scalar(sign: .plus, exponent: scale.exponent >> 1, significand: 1)
+        let a = x.magnitude / unit / unit
+        let b = y.magnitude / unit / unit
         let norm = Complex.Number<Scalar>._hypot(a, b)
         let root = ((norm + a) / 2).squareRoot()
-        let large = Scalar(sign: .plus, exponent: evenExponent / 2, significand: root)
-        let small = y.magnitude / (2 * large)
+        let large = root * unit
+        let small = y.magnitude / (2.0 * large)
         return x.sign == .minus
             ? Complex.Number(small, Scalar(signOf: y, magnitudeOf: large))
             : Complex.Number(large, Scalar(signOf: y, magnitudeOf: small))
